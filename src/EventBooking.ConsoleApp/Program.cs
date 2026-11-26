@@ -14,3 +14,12 @@ catch (InvalidOperationException ex)
 {
     Console.WriteLine($"Error: {ex.Message}");
 }
+
+try
+{
+    concert.Cancel(3);
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine($"Error: {ex.Message}");
+}

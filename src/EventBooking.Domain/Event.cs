@@ -1,4 +1,3 @@
-using System;
 namespace EventBooking.Domain;
 
 public class Event
@@ -24,8 +23,19 @@ public class Event
 
         if (seats > AvailableSeats)
             throw new InvalidOperationException($"Available seats are only: {AvailableSeats}.");
-
+            
         BookedSeats += seats;
+    }
+
+    public void Cancel(int seats)
+    {
+        if (seats <= 0)
+            throw new ArgumentOutOfRangeException(nameof(seats));
+
+        if (seats > BookedSeats)
+            throw new InvalidOperationException($"Cannot cancel more seats than booked. Booked seats: {BookedSeats}.");
+
+        BookedSeats -= seats;
     }
 
 }
